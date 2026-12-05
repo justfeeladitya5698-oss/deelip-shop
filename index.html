@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>स्टाइल बार्बर शॉप – ऑनलाइन नंबर लगाएँ</title>
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#1d1b18;--mut:#6b6558;--acc:#b8862b;--line:#e4dccb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Devanagari",sans-serif;line-height:1.5}
+main{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+h1{margin:8px 0 2px;font-size:1.6rem}
+.sub{margin:0 0 18px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:12px;font-size:1rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{width:100%;margin-top:16px;padding:14px;font-size:1.05rem;font-weight:700;border:0;border-radius:10px;background:var(--acc);color:#111;cursor:pointer}
+#err{display:none;color:#c0392b;font-weight:600;margin-top:12px}
+ul{padding-left:20px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>✂️ स्टाइल बार्बर शॉप</h1>
+<p class="sub">घर बैठे अपना नंबर लगाएँ।</p>
+
+<div class="card">
+<label for="n">आपका नाम</label>
+<input id="n" placeholder="जैसे: राहुल" autocomplete="name">
+<label for="p">मोबाइल नंबर</label>
+<input id="p" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का नंबर" autocomplete="tel">
+<label for="s">क्या कराना है?</label>
+<select id="s">
+<option>हेयर कट</option>
+<option>दाढ़ी / शेव</option>
+<option>हेयर कट + दाढ़ी</option>
+<option>हेयर कलर</option>
+<option>फेशियल / मसाज</option>
+</select>
+<button id="go" type="button">WhatsApp पर नंबर लगाएँ</button>
+<div id="err"></div>
+</div>
+
+<div class="card">
+<strong>रेट लिस्ट</strong>
+<ul>
+<li>हेयर कट – ₹40</li>
+<li>दाढ़ी / शेव – ₹30</li>
+<li>हेयर कट + दाढ़ी – ₹80</li>
+</ul>
+</div>
+</main>
+
+<script>
+// यहाँ अपना WhatsApp नंबर लिखें: देश कोड के साथ, बिना + के (भारत = 91)
+var OWNER_WHATSAPP = "919999999999";
+
+document.getElementById("go").onclick = function () {
+  var name = document.getElementById("n").value.trim();
+  var phone = document.getElementById("p").value.trim();
+  var svc = document.getElementById("s").value;
+  var err = document.getElementById("err");
+  err.style.display = "none";
+  if (!name) { err.textContent = "कृपया नाम लिखें।"; err.style.display = "block"; return; }
+  if (!/^\d{10}$/.test(phone)) { err.textContent = "कृपया सही 10 अंकों का नंबर लिखें।"; err.style.display = "block"; return; }
+  var msg = "नमस्ते, मेरा नाम " + name + " है, मेरा नंबर " + phone + " है और मुझे " + svc + " कराना है। कृपया मेरा नंबर लगा दें।";
+  window.location.href = "https://wa.me/" + OWNER_WHATSAPP + "?text=" + encodeURIComponent(msg);
+};
+</script>
+</body>
+</html>
